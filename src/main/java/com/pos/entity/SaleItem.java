@@ -1,34 +1,46 @@
 package main.java.com.pos.entity;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public class SaleItem {
     private Long id;
-    private Long medicineId;
-    private String medicineNameSnapshot;;
+    private final Long medicineId;
+    private final String medicineNameSnapshot;
     private int quantity;
-    private BigDecimal unitPrice;
-    private BigDecimal discountAmount;
+    private final BigDecimal unitPrice;
+    private final BigDecimal discountAmount;
     private BigDecimal lineTotal;
 
-    public SaleItem(Long medicineId, String medicineNameSnapshot, int quantity, BigDecimal unitPrice,
-            BigDecimal discountAmount) {
+    public SaleItem(Long medicineId, String medicineNameSnapshot, int quantity,
+            BigDecimal unitPrice, BigDecimal discountAmount) {
         this.medicineId = Objects.requireNonNull(medicineId, "ID obat tidak boleh null");
         this.medicineNameSnapshot = Objects.requireNonNull(medicineNameSnapshot, "Nama obat tidak boleh null");
         this.quantity = quantity;
         this.unitPrice = Objects.requireNonNull(unitPrice, "Harga satuan tidak boleh null");
         this.discountAmount = Objects.requireNonNull(discountAmount, "Jumlah diskon tidak boleh null");
-        this.lineTotal = calculateLineTotal();
 
+        validateMedicine();
         validateQuantity();
+        validateUnitPrice();
         validateDiscount();
+
+        this.lineTotal = calculateLineTotal();
     }
 
-    public BigDecimal calculatedLineTotal() {
+    public BigDecimal calculateSubTotal() {
         validateQuantity();
         validateDiscount();
 
-        lineTotal = unitPrice.multiply(BigDecimal.valueOf(quantity)).subtract(discountAmount);
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
+    }
+
+    public BigDecimal calculateLineTotal() {
+        validateQuantity();
+        validateUnitPrice();
+        validateDiscount();
+
+        lineTotal = calculateSubTotal().subtract(discountAmount);
         return lineTotal;
     }
 
@@ -42,8 +54,19 @@ public class SaleItem {
         if (discountAmount.compareTo(newSubtotal) > 0) {
             throw new IllegalArgumentException("Jumlah diskon tidak boleh lebih besar dari total harga item");
         }
+
         this.quantity = newQuantity;
-        calculatedLineTotal();
+        this.lineTotal = calculateLineTotal();
+    }
+
+    public void validateMedicine() {
+        if (medicineId <= 0) {
+            throw new IllegalArgumentException("ID obat harus lebih besar dari 0");
+        }
+
+        if (medicineNameSnapshot.isBlank()) {
+            throw new IllegalArgumentException("Nama obat tidak boleh kosong");
+        }
     }
 
     public void validateQuantity() {
@@ -52,15 +75,13 @@ public class SaleItem {
         }
     }
 
-    public void validateDiscount() {
-        if (unitPrice == null || discountAmount == null) {
-            throw new IllegalArgumentException("Harga satuan dan jumlah diskon tidak boleh null");
-        }
-
+    public void validateUnitPrice() {
         if (unitPrice.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Harga satuan tidak boleh negatif");
         }
+    }
 
+    public void validateDiscount() {
         if (discountAmount.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Jumlah diskon tidak boleh negatif");
         }
@@ -68,8 +89,16 @@ public class SaleItem {
         BigDecimal subtotal = unitPrice.multiply(BigDecimal.valueOf(quantity));
 
         if (discountAmount.compareTo(subtotal) > 0) {
-            throw new IllegalArgumentException("Diskon melebihi subtotal");
+            throw new IllegalArgumentException("Diskon tidak boleh melebihi subtotal");
         }
+    }
+
+    public void setId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("ID harus lebih besar dari 0");
+        }
+
+        this.id = id;
     }
 
     public Long getId() {
@@ -97,6 +126,6 @@ public class SaleItem {
     }
 
     public BigDecimal getLineTotal() {
-        return lineTotal;
+        return calculateLineTotal();
     }
 }

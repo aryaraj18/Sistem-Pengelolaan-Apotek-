@@ -1,3 +1,3 @@
-public class ReportGeneratr {
+public class ReportGenerator {
 
 }
