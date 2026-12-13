@@ -1,7 +1,7 @@
-package main.java.com.inventory.controller;
+package com.inventory.controller;
 
-import main.java.com.catalog.service.CatalogService;
-import main.java.com.inventory.service.InventoryService;
+import com.catalog.service.CatalogService;
+import com.inventory.service.InventoryService;
 
 import java.time.LocalDate;
 import java.util.Map;
@@ -27,7 +27,8 @@ public class InventoryController {
         return "inventory/receive";
     }
 
-    public String receiveStock(Long id, int qty, LocalDate expiry) {
+   public String receiveStock(Long id, int qty, LocalDate expiry) {
+        inventoryService.terimaStok(String.valueOf(id), qty, expiry);
         return "redirect:/inventory";
     }
 
