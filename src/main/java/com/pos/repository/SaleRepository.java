@@ -1,6 +1,6 @@
-package main.java.com.pos.repository;
+package com.pos.repository;
 
-import main.java.com.pos.entity.*;
+import com.pos.entity.*;
 import java.time.LocalDateTime;
 import java.util.List;
 

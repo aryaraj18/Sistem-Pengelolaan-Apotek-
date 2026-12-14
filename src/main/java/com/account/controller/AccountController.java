@@ -1,7 +1,7 @@
-package main.java.com.account.controller;
+package com.account.controller;
 
-import main.java.com.account.entity.User;
-import main.java.com.account.service.UserService;
+import com.account.entity.User;
+import com.account.service.UserService;
 
 import java.util.Map;
 import java.util.Objects;

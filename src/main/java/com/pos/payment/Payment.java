@@ -1,4 +1,4 @@
-package main.java.com.pos.payment;
+package com.pos.payment;
 
 import java.math.BigDecimal;
 import java.util.Objects;

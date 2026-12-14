@@ -1,4 +1,4 @@
-package main.java.com.pos.entity;
+package com.pos.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import main.java.com.pos.payment.Payment;
+import com.pos.payment.Payment;
 
 public class Sale {
     private Long id;

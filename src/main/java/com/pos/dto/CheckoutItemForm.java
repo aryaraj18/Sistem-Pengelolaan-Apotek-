@@ -1,4 +1,4 @@
-package main.java.com.pos.dto;
+package com.pos.dto;
 
 public class CheckoutItemForm {
     private Long medicineId;

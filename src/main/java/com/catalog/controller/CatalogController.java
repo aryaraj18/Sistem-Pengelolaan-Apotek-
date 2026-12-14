@@ -1,7 +1,7 @@
-package main.java.com.catalog.controller;
+package com.catalog.controller;
 
-import main.java.com.catalog.entity.Medicine;
-import main.java.com.catalog.service.CatalogService;
+import com.catalog.entity.Medicine;
+import com.catalog.service.CatalogService;
 
 import java.util.Map;
 import java.util.Objects;

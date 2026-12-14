@@ -1,9 +1,9 @@
-package main.java.com.pos.controller;
+package com.pos.controller;
 
-import main.java.com.catalog.entity.Medicine;
-import main.java.com.pos.dto.CheckoutForm;
-import main.java.com.pos.entity.Sale;
-import main.java.com.pos.service.POSService;
+import com.catalog.entity.Medicine;
+import com.pos.dto.CheckoutForm;
+import com.pos.entity.Sale;
+import com.pos.service.POSService;
 
 import java.util.List;
 import java.util.Objects;
@@ -25,8 +25,8 @@ public class POSController {
         return "pos/index";
     }
 
-    public List<Medicine> searMedicine(String key) {
-        return posService.searMedicine(key);
+    public List<Medicine> searchMedicine(String key) {
+        return posService.searchMedicine(key);
     }
 
     public String checkout(CheckoutForm form) {

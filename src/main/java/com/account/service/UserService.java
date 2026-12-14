@@ -1,8 +1,8 @@
-package main.java.com.account.service;
+package com.account.service;
 
-import main.java.com.config.PasswordEncoder;
-import main.java.com.account.entity.User;
-import main.java.com.account.repository.UserRepository;
+import com.config.PasswordEncoder;
+import com.account.entity.User;
+import com.account.repository.UserRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;

@@ -1,3 +1,3 @@
-public class SalesSummary {
+package com.report.dto;
 
-}
+public record SalesSummary(java.math.BigDecimal totalSales, long transactionCount) {  }

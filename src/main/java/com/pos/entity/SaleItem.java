@@ -1,4 +1,4 @@
-package main.java.com.pos.entity;
+package com.pos.entity;
 
 import java.math.BigDecimal;
 import java.util.Objects;

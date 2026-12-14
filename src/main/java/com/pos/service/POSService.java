@@ -1,4 +1,4 @@
-package main.java.com.pos.service;
+package com.pos.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -7,18 +7,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import main.java.com.catalog.entity.Medicine;
-import main.java.com.catalog.service.CatalogService;
-import main.java.com.inventory.controller.InventoryController;
-import main.java.com.inventory.service.InventoryService;
-import main.java.com.pos.dto.CheckoutForm;
-import main.java.com.pos.dto.CheckoutItemForm;
-import main.java.com.pos.entity.Sale;
-import main.java.com.pos.entity.SaleItem;
-import main.java.com.pos.payment.Payment;
-import main.java.com.pos.payment.CashPayment;
-import main.java.com.pos.payment.NonCashPayment;
-import main.java.com.pos.repository.SaleRepository;
+import com.catalog.entity.Medicine;
+import com.catalog.service.CatalogService;
+import com.inventory.controller.InventoryController;
+import com.inventory.service.InventoryService;
+import com.pos.dto.CheckoutForm;
+import com.pos.dto.CheckoutItemForm;
+import com.pos.entity.Sale;
+import com.pos.entity.SaleItem;
+import com.pos.payment.Payment;
+import com.pos.payment.CashPayment;
+import com.pos.payment.NonCashPayment;
+import com.pos.repository.SaleRepository;
 
 public class POSService {
     private final SaleRepository saleRepository;
@@ -45,7 +45,7 @@ public class POSService {
     }
 
     // Search Medicine
-    public List<Medicine> searMedicine(String keyword) {
+    public List<Medicine> searchMedicine(String keyword) {
         return catalogService.search(keyword);
     }
 

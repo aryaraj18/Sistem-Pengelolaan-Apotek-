@@ -1,15 +1,15 @@
-package main.java.com.pos.service;
+package com.pos.service;
 
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Objects;
 
-import main.java.com.pos.entity.Sale;
-import main.java.com.pos.entity.SaleItem;
-import main.java.com.pos.payment.Payment;
-import main.java.com.pos.payment.CashPayment;
-import main.java.com.pos.payment.NonCashPayment;
+import com.pos.entity.Sale;
+import com.pos.entity.SaleItem;
+import com.pos.payment.Payment;
+import com.pos.payment.CashPayment;
+import com.pos.payment.NonCashPayment;
 
 public class ReceiptService {
     private final NumberFormat currencyFormat;

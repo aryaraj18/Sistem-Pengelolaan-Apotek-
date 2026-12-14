@@ -1,6 +1,6 @@
-package main.java.com.account.service;
+package com.account.service;
 
-import main.java.com.account.entity.User;
+import com.account.entity.User;
 
 public interface UserDetailsService {
 

@@ -1,4 +1,4 @@
-package main.java.com.pos.dto;
+package com.pos.dto;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

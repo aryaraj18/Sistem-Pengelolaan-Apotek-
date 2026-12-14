@@ -1,7 +1,7 @@
-package main.java.com.catalog.service;
+package com.catalog.service;
 
-import main.java.com.catalog.entity.Medicine;
-import main.java.com.catalog.repository.MedicineRepository;
+import com.catalog.entity.Medicine;
+import com.catalog.repository.MedicineRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

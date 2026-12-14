@@ -1,7 +1,7 @@
-package main.java.com.config;
+package com.config;
 
-import main.java.com.account.entity.User;
-import main.java.com.account.service.UserService;
+import com.account.entity.User;
+import com.account.service.UserService;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

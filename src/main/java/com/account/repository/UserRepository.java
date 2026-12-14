@@ -1,6 +1,6 @@
-package main.java.com.account.repository;
+package com.account.repository;
 
-import main.java.com.account.entity.User;
+import com.account.entity.User;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,6 +1,6 @@
-package main.java.com.catalog.repository;
+package com.catalog.repository;
 
-import main.java.com.catalog.entity.Medicine;
+import com.catalog.entity.Medicine;
 import java.util.List;
 import java.util.Optional;
 

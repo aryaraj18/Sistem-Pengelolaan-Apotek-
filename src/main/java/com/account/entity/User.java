@@ -1,4 +1,4 @@
-package main.java.com.account.entity;
+package com.account.entity;
 
 import java.time.LocalDateTime;
 

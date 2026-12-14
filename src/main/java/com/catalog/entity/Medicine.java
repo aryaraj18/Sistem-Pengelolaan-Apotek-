@@ -1,4 +1,4 @@
-package main.java.com.catalog.entity;
+package com.catalog.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

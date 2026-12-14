@@ -1,7 +1,7 @@
-package main.java.com.pos.service;
+package com.pos.service;
 
-import main.java.com.pos.entity.Sale;
-import main.java.com.pos.repository.SaleRepository;
+import com.pos.entity.Sale;
+import com.pos.repository.SaleRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;

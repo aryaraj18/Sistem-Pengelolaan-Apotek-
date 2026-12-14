@@ -1,8 +1,8 @@
-package main.java.com.pos.controller;
+package com.pos.controller;
 
-import main.java.com.pos.entity.Sale;
-import main.java.com.pos.service.SaleHistoryService;
-import main.java.com.pos.service.ReceiptService;
+import com.pos.entity.Sale;
+import com.pos.service.SaleHistoryService;
+import com.pos.service.ReceiptService;
 
 import java.time.LocalDateTime;
 import java.util.List;
