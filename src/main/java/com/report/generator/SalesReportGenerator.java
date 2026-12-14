@@ -1,56 +1,112 @@
+
 package com.report.generator;
 
-import com.report.dto.*;
-import com.report.input.*;
+import com.pos.entity.Sale;
+import com.pos.entity.SaleItem;
+import com.pos.repository.SaleRepository;
+
+import com.report.dto.ReportFilter;
+import com.report.dto.ReportResult;
+import com.report.dto.ReportType;
+import com.report.dto.SalesSummary;
+import com.report.dto.SalesTrendRow;
+import com.report.dto.TopSellingMedicineRow;
+
 import java.math.BigDecimal;
-import java.util.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.TreeMap;
+
 public class SalesReportGenerator extends ReportGenerator {
     private final SaleRepository saleRepository;
+
     public SalesReportGenerator(SaleRepository saleRepository) {
         this.saleRepository = Objects.requireNonNull(saleRepository);
     }
-    @Override public ReportType getReportType() { return ReportType.SALES; }
-    @Override protected ReportResult generateReportData(ReportFilter filter) {
-        Map<String,Object> data = new LinkedHashMap<>();
+
+    @Override
+    public ReportType getReportType() {
+        return ReportType.SALES;
+    }
+
+    @Override
+    protected ReportResult generateReportData(ReportFilter filter) {
+        Map<String, Object> data = new LinkedHashMap<>();
+
         data.put("summary", calculateSalesSummary(filter));
         data.put("trend", groupSalesByDate(filter));
         data.put("topMedicines", calculateTopSellingMedicines(filter));
+
         return new ReportResult(getReportType(), data);
     }
+
     public SalesSummary calculateSalesSummary(ReportFilter filter) {
         validateFilter(filter);
-        BigDecimal total = BigDecimal.ZERO; long count = 0;
-        for (Sale sale : saleRepository.findAll()) {
-            if (sale.date().isBefore(filter.getStartDate()) || sale.date().isAfter(filter.getEndDate())) continue;
-            count++;
-            for (SaleItem item : sale.items())
-                total = total.add(item.netAmount());
+        BigDecimal totalSales = BigDecimal.ZERO;
+        long transactionCount = 0;
+
+        for (Sale sale : getSales(filter)) {
+            if (!sale.isCompleted() || sale.isCancelled()) {
+                continue;
+            }
+            totalSales = totalSales.add(sale.getTotal());
+            transactionCount++;
         }
-        return new SalesSummary(total, count);
+        return new SalesSummary(totalSales, transactionCount);
     }
+
     public List<SalesTrendRow> groupSalesByDate(ReportFilter filter) {
         validateFilter(filter);
-        Map<LocalDate,BigDecimal> totals = new TreeMap<>();
-        for (Sale sale : saleRepository.findAll()) {
-            if (sale.date().isBefore(filter.getStartDate()) || sale.date().isAfter(filter.getEndDate())) continue;
-            BigDecimal total = BigDecimal.ZERO;
-            for (SaleItem item : sale.items()) total = total.add(item.netAmount());
-            totals.merge(sale.date(), total, BigDecimal::add);
+        Map<LocalDate, BigDecimal> dailySales = new TreeMap<>();
+        for (Sale sale : getSales(filter)) {
+            if (!sale.isCompleted() || sale.isCancelled()) {
+                continue;
+            }
+            LocalDate saleDate = sale.getCreatedAt().toLocalDate();
+            dailySales.merge(saleDate, sale.getTotal(), BigDecimal::add);
         }
-        return totals.entrySet().stream().map(e -> new SalesTrendRow(e.getKey(),e.getValue())).toList();
+
+        List<SalesTrendRow> result = new ArrayList<>();
+        for (Map.Entry<LocalDate, BigDecimal> entry : dailySales.entrySet()) {
+            result.add(new SalesTrendRow(entry.getKey(), entry.getValue()));
+        }
+        return result;
     }
+
     public List<TopSellingMedicineRow> calculateTopSellingMedicines(ReportFilter filter) {
         validateFilter(filter);
-        Map<String,TopSellingMedicineRow> rows = new HashMap<>();
-        for (Sale sale : saleRepository.findAll()) {
-            if (sale.date().isBefore(filter.getStartDate()) || sale.date().isAfter(filter.getEndDate())) continue;
-            for (SaleItem item : sale.items()) {
-                Medicine m = item.medicine(); TopSellingMedicineRow old = rows.get(m.id());
-                rows.put(m.id(), new TopSellingMedicineRow(m.id(),m.name(),item.quantity()+(old==null?0:old.quantitySold())));
+        Map<String, TopSellingMedicineRow> rows = new TreeMap<>();
+        for (Sale sale : getSales(filter)) {
+            if (!sale.isCompleted() || sale.isCancelled()) {
+                continue;
+            }
+            for (SaleItem item : sale.getItems()) {
+                String medicineId = String.valueOf(item.getMedicineId());
+                TopSellingMedicineRow oldRow = rows.get(medicineId);
+                int quantity = item.getQuantity();
+                if (oldRow != null) {
+                    quantity += oldRow.quantitySold();
+                }
+
+                rows.put(medicineId, new TopSellingMedicineRow(medicineId, item.getMedicineNameSnapshot(), quantity));
             }
         }
-        return rows.values().stream().sorted(Comparator.comparingInt(TopSellingMedicineRow::quantitySold).reversed()
-            .thenComparing(TopSellingMedicineRow::medicineId)).toList();
+
+        List<TopSellingMedicineRow> result = new ArrayList<>(rows.values());
+        result.sort(Comparator.comparingInt(TopSellingMedicineRow::quantitySold).reversed()
+                .thenComparing(TopSellingMedicineRow::medicineId));
+
+        return result;
+    }
+
+    private List<Sale> getSales(ReportFilter filter) {
+        return saleRepository.findByDateRange(filter.getStartDate().atStartOfDay(),
+                filter.getEndDate().atTime(LocalTime.MAX));
     }
 }

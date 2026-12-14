@@ -1,35 +1,52 @@
+
 package com.report.controller;
 
-import com.report.dto.*;
-import com.report.generator.*;
-import com.report.service.*;
+import com.report.dto.DashboardSummary;
+import com.report.dto.ReportFilter;
+import com.report.dto.ReportResult;
+import com.report.generator.InventoryReportGenerator;
+import com.report.generator.SalesReportGenerator;
+import com.report.service.DashboardService;
+
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
-/** Controller biasa untuk demo; belum controller HTTP Spring. */
+
 public class ReportController {
     private final DashboardService dashboardService;
     private final SalesReportGenerator salesReportGenerator;
     private final InventoryReportGenerator inventoryReportGenerator;
-    public ReportController(DashboardService dashboard,SalesReportGenerator sales,InventoryReportGenerator inventory) {
-        dashboardService=Objects.requireNonNull(dashboard); salesReportGenerator=Objects.requireNonNull(sales);
-        inventoryReportGenerator=Objects.requireNonNull(inventory);
+
+    public ReportController(DashboardService dashboardService, SalesReportGenerator salesReportGenerator,
+            InventoryReportGenerator inventoryReportGenerator) {
+        this.dashboardService = Objects.requireNonNull(dashboardService);
+        this.salesReportGenerator = Objects.requireNonNull(salesReportGenerator);
+        this.inventoryReportGenerator = Objects.requireNonNull(inventoryReportGenerator);
     }
-    public String showDashboard(Model model) {
-        LocalDate today=LocalDate.now();
-        ReportFilter filter=new ReportFilter(today.minusDays(6),today);
-        model.addAttribute("period",filter);
-        model.addAttribute("summary",dashboardService.getDashboardSummary(filter));
-        model.addAttribute("trend",dashboardService.getSalesTrend(filter));
-        model.addAttribute("topMedicines",dashboardService.getTopSellingMedicines(filter));
-        model.addAttribute("lowStock",dashboardService.getLowStockAlerts());
-        model.addAttribute("expiring",dashboardService.getExpiringSoonAlerts(today,30));
-        model.addAttribute("transactionCount",dashboardService.getTransactionCount(filter));
-        return "dashboard";
+
+    public Map<String, Object> showDashboard() {
+        LocalDate today = LocalDate.now();
+        ReportFilter filter = new ReportFilter(today.minusDays(6), today);
+        Map<String, Object> data = new LinkedHashMap<>();
+        DashboardSummary summary = dashboardService.getDashboardSummary(filter);
+
+        data.put("period", filter);
+        data.put("summary", summary);
+        data.put("trend", dashboardService.getSalesTrend(filter));
+        data.put("topMedicines", dashboardService.getTopSellingMedicines(filter));
+        data.put("lowStock", dashboardService.getLowStockAlerts());
+        data.put("expiring", dashboardService.getExpiringSoonAlerts(today, 30));
+        data.put("transactionCount", summary.sales().transactionCount());
+
+        return data;
     }
-    public String showSalesReport(ReportFilter filter,Model model) {
-        model.addAttribute("report",salesReportGenerator.generateReport(filter)); return "reports/sales";
+
+    public ReportResult showSalesReport(ReportFilter filter) {
+        return salesReportGenerator.generateReport(filter);
     }
-    public String showInventoryReport(ReportFilter filter,Model model) {
-        model.addAttribute("report",inventoryReportGenerator.generateReport(filter)); return "reports/inventory";
+
+    public ReportResult showInventoryReport(ReportFilter filter) {
+        return inventoryReportGenerator.generateReport(filter);
     }
 }
