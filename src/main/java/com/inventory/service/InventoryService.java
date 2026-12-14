@@ -145,4 +145,22 @@ public class InventoryService {
         history.sort(Comparator.comparing(StockMovement::getDibuatPada).reversed());
         return history;
     }
+
+    public List<StockBatch> cariSemuaBatch() {
+        return stockBatchRepository.findAll();
+    }
+
+    public List<StockBatch> cariBatchByObat(Long idObat) {
+        if (idObat == null || idObat <= 0) {
+            throw new IllegalArgumentException("ID obat tidak valid");
+        }
+
+        List<StockBatch> result = new ArrayList<>();
+        for (StockBatch batch : stockBatchRepository.findAll()) {
+            if (idObat.equals(batch.getIdObat())) {
+                result.add(batch);
+            }
+        }
+        return result;
+    }
 }

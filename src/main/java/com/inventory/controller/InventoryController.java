@@ -18,7 +18,7 @@ public class InventoryController {
 
     public String showStockOverlay(Map<String, Object> model) {
         model.put("medicines", catalogService.findActive());
-        model.put("stockSummary", inventoryService);
+        model.put("batches", inventoryService.cariSemuaBatch());
         return "inventory/overview";
     }
 
@@ -34,6 +34,7 @@ public class InventoryController {
 
     public String showBatches(Long id, Map<String, Object> model) {
         model.put("medicine", catalogService.findById(id));
+        model.put("batches", inventoryService.cariBatchByObat(id));
         return "inventory/batches";
     }
 
