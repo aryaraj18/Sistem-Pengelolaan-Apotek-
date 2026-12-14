@@ -4,17 +4,16 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -72,7 +71,7 @@ import com.report.service.DashboardService;
 public class ApotekManagementApplication extends HttpServlet {
     private static final String URL = "jdbc:mysql://localhost:3306/apotek_db?useSSL=false&serverTimezone=Asia/Jakarta";
     private static final String USER = "root";
-    private static final String PASSWORD = "";
+    private static final String PASSWORD = "PjqV291106%";
     private AccountController accountController;
     private CatalogController catalogController;
     private InventoryController inventoryController;
