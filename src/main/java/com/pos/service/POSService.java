@@ -11,7 +11,6 @@ import java.util.Map;
 
 import com.catalog.entity.Medicine;
 import com.catalog.service.CatalogService;
-import com.inventory.controller.InventoryController;
 import com.inventory.service.InventoryService;
 import com.pos.dto.CheckoutForm;
 import com.pos.dto.CheckoutItemForm;
@@ -78,17 +77,6 @@ public class POSService {
             sale.addItem(saleItem);
         }
         return sale;
-    }
-
-    // Calculate Total
-    private BigDecimal calculateTotal(List<CheckoutItemForm> items) {
-        BigDecimal total = BigDecimal.ZERO;
-        for (CheckoutItemForm item : items) {
-            Medicine medicine = catalogService.findById(item.getMedicineId());
-            BigDecimal subtotal = medicine.getSellPrice().multiply(BigDecimal.valueOf(item.getQuantity()));
-            total = total.add(subtotal);
-        }
-        return total;
     }
 
     // Create payment
