@@ -8,7 +8,7 @@ public interface StockBatchRepository {
 
     StockBatch cariByIdBatch(String idBatch);
 
-    StockBatch cariBatchTersediaFEFO(String idObat);
+    StockBatch cariBatchTersediaFEFO(Long idObat);
 
     void perbarui(StockBatch batch);
 

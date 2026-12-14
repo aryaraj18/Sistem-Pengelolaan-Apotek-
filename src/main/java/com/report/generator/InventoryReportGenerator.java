@@ -149,13 +149,11 @@ public class InventoryReportGenerator extends ReportGenerator {
     }
 
     private Medicine findMedicine(StockBatch batch) {
-        try {
-            Long medicineId = Long.valueOf(batch.getIdObat());
-            return catalogService.findById(medicineId);
-        } catch (NumberFormatException exception) {
-            throw new IllegalStateException(
-                    "ID obat tidak valid: " + batch.getIdObat(),
-                    exception);
+        Long medicineId = batch.getIdObat();
+        if (medicineId == null) {
+            throw new IllegalStateException("ID obat pada batch tidak boleh null");
         }
+
+        return catalogService.findById(medicineId);
     }
 }

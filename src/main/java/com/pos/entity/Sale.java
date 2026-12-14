@@ -23,8 +23,13 @@ public class Sale {
     private final LocalDateTime createdAt;
 
     public Sale(String transactionNumber, Long cashierId) {
+        this(transactionNumber, cashierId, LocalDateTime.now());
+    }
+
+    public Sale(String transactionNumber, Long cashierId, LocalDateTime createdAt) {
         Objects.requireNonNull(transactionNumber, "Nomor transaksi tidak boleh null");
         Objects.requireNonNull(cashierId, "ID kasir tidak boleh null");
+        Objects.requireNonNull(createdAt, "Tanggal transaksi tidak boleh null");
 
         if (transactionNumber.isBlank()) {
             throw new IllegalArgumentException("Nomor transaksi tidak boleh kosong");
@@ -43,7 +48,7 @@ public class Sale {
         this.payment = null;
         this.completed = false;
         this.cancelled = false;
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = createdAt;
     }
 
     public void addItem(SaleItem item) {

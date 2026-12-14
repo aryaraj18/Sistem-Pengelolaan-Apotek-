@@ -27,8 +27,8 @@ public class InventoryController {
         return "inventory/receive";
     }
 
-   public String receiveStock(Long id, int qty, LocalDate expiry) {
-        inventoryService.terimaStok(String.valueOf(id), qty, expiry);
+    public String receiveStock(Long id, int qty, LocalDate expiry) {
+        inventoryService.terimaStok(id, qty, expiry);
         return "redirect:/inventory";
     }
 
@@ -39,6 +39,7 @@ public class InventoryController {
 
     public String showHistory(Long id, Map<String, Object> model) {
         model.put("medicine", catalogService.findById(id));
+        model.put("history", inventoryService.cariHistoriByObat(id));
         return "inventory/history";
     }
 }

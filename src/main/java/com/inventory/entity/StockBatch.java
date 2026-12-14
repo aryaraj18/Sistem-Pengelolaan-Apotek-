@@ -4,14 +4,15 @@ import java.time.LocalDate;
 
 public class StockBatch {
     private String idBatch;
-    private String idObat;
+    private Long idObat;
     private int jumlahStok;
     private LocalDate tanggalMasuk;
     private LocalDate tanggalKedaluwarsa;
 
-    public StockBatch(String idBatch, String idObat, int jumlahStok, LocalDate tanggalMasuk, LocalDate tanggalKedaluwarsa) {
+    public StockBatch(String idBatch, Long idObat, int jumlahStok, LocalDate tanggalMasuk,
+            LocalDate tanggalKedaluwarsa) {
         this.idBatch = idBatch;
-        this.idObat = idObat;
+        this.idObat = java.util.Objects.requireNonNull(idObat, "ID obat tidak boleh null");
         this.jumlahStok = jumlahStok;
         this.tanggalMasuk = tanggalMasuk;
         this.tanggalKedaluwarsa = tanggalKedaluwarsa;
@@ -46,7 +47,7 @@ public class StockBatch {
         return idBatch;
     }
 
-    public String getIdObat() {
+    public Long getIdObat() {
         return idObat;
     }
 

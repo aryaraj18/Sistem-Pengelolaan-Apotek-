@@ -8,7 +8,7 @@ public interface StockMovementRepository {
 
     StockMovement cariByIdMovement(String idMovement);
 
-    void tampilkanHistoriBatch(String idBatch);
+    List<StockMovement> cariByIdBatch(String idBatch);
 
     List<StockMovement> findAll();
 }

@@ -11,13 +11,23 @@ public class StockMovement {
     private String alasan;
     private LocalDateTime dibuatPada;
 
-    public StockMovement(String idMovement, String idBatch, int perubahanJumlah, String jenisPergerakan, String alasan) {
+    public StockMovement(String idMovement, String idBatch, int perubahanJumlah, String jenisPergerakan,
+            String alasan) {
+        this(idMovement, idBatch, perubahanJumlah, jenisPergerakan, alasan, LocalDateTime.now());
+    }
+
+    public StockMovement(String idMovement, String idBatch, int perubahanJumlah, String jenisPergerakan, String alasan,
+            LocalDateTime dibuatPada) {
+        if (dibuatPada == null) {
+            throw new IllegalArgumentException("Waktu pergerakan tidak boleh null");
+        }
+
         this.idMovement = idMovement;
         this.idBatch = idBatch;
         this.perubahanJumlah = perubahanJumlah;
         this.jenisPergerakan = jenisPergerakan;
         this.alasan = alasan;
-        this.dibuatPada = LocalDateTime.now();
+        this.dibuatPada = dibuatPada;
     }
 
     public int getPerubahanJumlah() {

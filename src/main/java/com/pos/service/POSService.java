@@ -6,6 +6,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import com.catalog.entity.Medicine;
 import com.catalog.service.CatalogService;
@@ -111,12 +113,27 @@ public class POSService {
 
     // process chekout
     private Sale processCheckout(Sale sale, Payment payment) {
-        sale.applyPayment(payment);
+        Map<Long, Integer> jumlahPerObat = new LinkedHashMap<>();
         for (SaleItem item : sale.getItems()) {
-            inventoryService.kurangiStokFEFO(String.valueOf(item.getMedicineId()), item.getQuantity());
+            Long medicineId = item.getMedicineId();
+            int jumlahSebelumnya = 0;
+            if (jumlahPerObat.containsKey(medicineId)) {
+                jumlahSebelumnya = jumlahPerObat.get(medicineId);
+            }
+
+            jumlahPerObat.put(medicineId, jumlahSebelumnya + item.getQuantity());
         }
+
+        for (Map.Entry<Long, Integer> entry : jumlahPerObat.entrySet()) {
+            inventoryService.validasiStokFEFO(entry.getKey(), entry.getValue());
+        }
+
+        sale.applyPayment(payment);
+        for (Map.Entry<Long, Integer> entry : jumlahPerObat.entrySet()) {
+            inventoryService.kurangiStokFEFO(entry.getKey(), entry.getValue());
+        }
+
         sale.markCompleted();
         return saleRepository.save(sale);
     }
-
 }
