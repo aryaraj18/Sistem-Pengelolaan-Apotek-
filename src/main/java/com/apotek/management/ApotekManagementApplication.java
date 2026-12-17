@@ -71,7 +71,14 @@ import com.report.service.DashboardService;
 public class ApotekManagementApplication extends HttpServlet {
     private static final String URL = "jdbc:mysql://localhost:3306/apotek_db?useSSL=false&serverTimezone=Asia/Jakarta";
     private static final String USER = "root";
-    private static final String PASSWORD = "PjqV291106%";
+    private static final String PASSWORD = "";
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
     private AccountController accountController;
     private CatalogController catalogController;
     private InventoryController inventoryController;
@@ -364,7 +371,15 @@ public class ApotekManagementApplication extends HttpServlet {
                 // update atau hapus obat
             } else if (path.startsWith("/catalog/")) {
                 String idPath = path.substring("/catalog/".length());
-                if (idPath.endsWith("/delete")) {
+                                if (idPath.endsWith("/remove")) {
+                    if (!currentUser.hasRole("ADMIN")) {
+                        response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                        return;
+                    }
+                    view = catalogController.remove(Long.valueOf(idPath.replace("/remove", "")));
+                } else if (idPath.endsWith("/activate")) {
+                    view = catalogController.activate(Long.valueOf(idPath.replace("/activate", "")));
+                } else if (idPath.endsWith("/delete")) {
                     Long id = Long.valueOf(idPath.replace("/delete", ""));
                     view = catalogController.delete(id);
                 } else {

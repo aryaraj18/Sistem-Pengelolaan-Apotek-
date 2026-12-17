@@ -27,7 +27,8 @@ public interface MedicineRepository {
     Optional<Medicine> findById(Long id);
 
     Medicine save(Medicine medicine);
-
+    void delete(Long id);
+    
     class JdbcMedicineRepository implements MedicineRepository {
         @Override
         public Optional<Medicine> findByCode(String code) {
@@ -200,7 +201,36 @@ public interface MedicineRepository {
             }
             return medicine;
         }
-
+        
+                @Override
+        public void delete(Long id) {
+            String[] queries = {
+                    "DELETE FROM stock_movements WHERE id_batch IN "
+                            + "(SELECT id_batch FROM stock_batches WHERE id_obat = ?)",
+                    "DELETE FROM stock_batches WHERE id_obat = ?",
+                    "DELETE FROM medicines WHERE id = ?" };
+            try (Connection connection = ApotekManagementApplication.getConnection()) {
+                connection.setAutoCommit(false);
+                try {
+                    for (String sql : queries) {
+                        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                            statement.setLong(1, id);
+                            statement.executeUpdate();
+                        }
+                    }
+                    connection.commit();
+                } catch (SQLException e) {
+                    connection.rollback();
+                    throw e;
+                }
+            } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+                throw new IllegalStateException(
+                        "Obat tidak bisa dihapus karena sudah pernah terjual. Gunakan Nonaktifkan.", e);
+            } catch (SQLException e) {
+                throw new RuntimeException("Gagal menghapus obat", e);
+            }
+        }
+        
         private Medicine mapMedicine(ResultSet result) throws SQLException {
             Medicine medicine = new Medicine();
 

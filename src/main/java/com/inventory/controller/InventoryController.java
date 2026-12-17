@@ -17,13 +17,13 @@ public class InventoryController {
     }
 
     public String showStockOverlay(Map<String, Object> model) {
-        model.put("medicines", catalogService.findActive());
+        model.put("medicines", catalogService.findAll());
         model.put("batches", inventoryService.cariSemuaBatch());
         return "inventory/overview";
     }
 
     public String showReceiveForm(Map<String, Object> model) {
-        model.put("medicines", catalogService.findActive());
+        model.put("medicines", catalogService.findAll());
         return "inventory/receive";
     }
 

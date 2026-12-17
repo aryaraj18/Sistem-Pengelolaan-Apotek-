@@ -33,6 +33,16 @@ public class CatalogController {
         catalogService.create(med);
         return "redirect:/catalog";
     }
+    
+        public String remove(Long id) {
+        catalogService.delete(id);
+        return "redirect:/catalog";
+    }
+        
+        public String delete(Long id) {
+        catalogService.deactivate(id);
+        return "redirect:/catalog";
+    }
 
     public String editForm(Long id, Map<String, Object> model) {
         model.put("medicine", catalogService.findById(id));
@@ -44,8 +54,8 @@ public class CatalogController {
         return "redirect:/catalog/" + id;
     }
 
-    public String delete(Long id) {
-        catalogService.deactivate(id);
+    public String activate(Long id) {
+        catalogService.activate(id);
         return "redirect:/catalog";
     }
 }

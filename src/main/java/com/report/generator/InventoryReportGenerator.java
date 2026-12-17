@@ -72,7 +72,7 @@ public class InventoryReportGenerator extends ReportGenerator {
         for (StockSummaryRow stock : getCurrentStockSummary()) {
             Medicine medicine = catalogService.findById(Long.valueOf(stock.medicineId()));
             int minimumStock = medicine.getMinimumStock();
-            if (stock.sellableStock() <= minimumStock) {
+            if (medicine.isActive() && stock.sellableStock() <= minimumStock) {
                 rows.add(new LowStockAlertRow(
                         stock.medicineId(),
                         stock.medicineName(),

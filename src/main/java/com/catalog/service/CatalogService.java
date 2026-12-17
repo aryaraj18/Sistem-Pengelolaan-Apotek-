@@ -48,7 +48,12 @@ public class CatalogService {
         med.setUpdatedAt(LocalDateTime.now());
         return medicineRepository.save(med);
     }
-
+    
+        public void delete(Long id) {
+        findById(id);
+        medicineRepository.delete(id);
+    }
+    
     public Medicine update(Long id, Medicine med) {
         Medicine existing = findById(id);
         med.setId(id);
@@ -63,7 +68,6 @@ public class CatalogService {
         existing.changePrice(med.getSellPrice());
         existing.setMinimumStock(med.getMinimumStock());
         existing.setDescription(med.getDescription());
-        existing.setActive(med.isActive());
         existing.setUpdatedAt(LocalDateTime.now());
 
         return medicineRepository.save(existing);
